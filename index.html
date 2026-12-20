@@ -124,6 +124,13 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 .stage { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
 .tablet { background: var(--ink); border-radius: clamp(1rem, 2.6vw, 1.75rem); padding: clamp(.6rem, 1.5vw, 1rem); box-shadow: 0 1.25rem 0 rgba(43,45,66,.08); }
 .tablet img, .tablet .noshot { border-radius: clamp(.4rem, 1vw, .7rem); aspect-ratio: 16 / 10; width: 100%; object-fit: cover; }
+.shot { margin: 0; }
+.shot figcaption { font-size: .9rem; color: var(--ink-soft); margin-top: 1.1rem; min-height: 1.4em; }
+#stage { scroll-margin-top: 1.25rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .panel.flash { animation: flash .6s ease-out; }
+  @keyframes flash { from { transform: translateY(.5rem); opacity: .4; } }
+}
 .noshot { display: grid; place-items: center; background: var(--night); color: #fff; text-align: center; padding: 2rem; }
 .noshot img { width: 30%; aspect-ratio: 1; margin: 0 auto 1rem; }
 .panel h3 { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: .75rem; }
@@ -315,7 +322,10 @@ footer p { margin: 0; max-width: 40rem; }
     </div>
     <div class="picker" role="tablist" aria-label="Activities" id="picker"></div>
     <div class="stage" role="tabpanel" id="stage" aria-live="polite">
-      <div class="tablet" id="screen"></div>
+      <figure class="shot">
+        <div class="tablet" id="screen"></div>
+        <figcaption id="act-note"></figcaption>
+      </figure>
       <div class="panel">
         <h3 id="act-name"></h3>
         <p class="does" id="act-does"></p>
@@ -522,10 +532,10 @@ const acts = [
   { id: "videos", name: "Videos (optional)", shot: null,
     does: "If you've installed YouTube Kids, this picture opens it, and a home button floats on top to come back to the ring. It only shows up where it can work, and one setting takes it away.",
     learns: "Whatever you choose: YouTube Kids has its own parental settings for age and content." },
-  { id: "photos", name: "My pictures", shot: null,
+  { id: "photos", name: "My pictures", shot: "photos", note: "Shown with a painting and placeholder photos.",
     does: "The photos and paintings your child chose to keep, big and easy to flip through.",
     learns: "Pride in what they made, and a reason to show you." },
-  { id: "camera", name: "Camera", shot: null,
+  { id: "camera", name: "Camera", shot: "camera", note: "A teddy stands in for your child in this picture.",
     does: "A silly photo booth with nine live effects at once: thermal, mirror, x-ray, kaleidoscope, a light tunnel, squeeze, twirl, stretch and plain. Pick one, press the big red button, \u201c3, 2, 1\u201d, click.",
     learns: "Seeing themselves, faces and feelings, and a lot of giggling. Photos stay on the tablet." },
 ];
@@ -541,7 +551,7 @@ acts.forEach((a, i) => {
   d.style.setProperty("--a", (i * 360 / acts.length) + "deg");
   d.setAttribute("aria-label", a.name + ": see what it opens");
   d.innerHTML = `<img src="img/disc-${a.id}.webp" alt="" width="160" height="160">`;
-  d.addEventListener("click", () => { show(i); document.getElementById("tour").scrollIntoView(); picker.children[i].focus({ preventScroll: true }); });
+  d.addEventListener("click", () => go(i));
   ring.appendChild(d);
 
   const b = document.createElement("button");
@@ -571,10 +581,22 @@ function show(i) {
   document.getElementById("act-name").textContent = a.name;
   document.getElementById("act-does").textContent = a.does;
   document.getElementById("act-learns").textContent = a.learns;
+  document.getElementById("act-note").textContent = a.note || "";
+}
+// A picture on the ring opens that activity's description, and the address remembers it (#tour-camera).
+function go(i) {
+  show(i);
+  history.replaceState(null, "", "#tour-" + acts[i].id);
+  document.getElementById("stage").scrollIntoView({ block: "start" });
+  picker.children[i].focus({ preventScroll: true });
+  const panel = document.querySelector(".panel");
+  panel.classList.remove("flash"); void panel.offsetWidth; panel.classList.add("flash");
 }
 document.getElementById("prev").onclick = () => show((current - 1 + acts.length) % acts.length);
 document.getElementById("next").onclick = () => show((current + 1) % acts.length);
-show(0);
+const fromLink = acts.findIndex(a => location.hash === "#tour-" + a.id);
+if (fromLink >= 0) { show(fromLink); document.getElementById("stage").scrollIntoView({ block: "start" }); } else show(0);
+addEventListener("hashchange", () => { const k = acts.findIndex(a => location.hash === "#tour-" + a.id); if (k >= 0) go(k); });
 
 // The friend: blinks like the app (every 2.2 to 5.5 s, sometimes twice), watches the pointer, giggles when tapped.
 const faces = [...document.querySelectorAll(".face")];
