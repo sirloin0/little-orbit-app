@@ -10,8 +10,9 @@
 <meta property="og:description" content="Fourteen gentle activities on one ring of pictures. No ads, no purchases, no accounts, no internet. Pay once.">
 <meta property="og:image" content="https://sirloin0.github.io/little-orbit-app/feature.png">
 <meta property="og:type" content="website">
-<link rel="icon" href="img/icon-512.png">
+<link rel="icon" href="img/icon-96.png">
 <link rel="preload" href="quicksand-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="img/discs.webp" as="image">
 <style>
 @font-face { font-family: "Quicksand"; src: url("quicksand-bold.woff") format("woff"); font-weight: 700; font-display: swap; }
 
@@ -80,9 +81,10 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 .disc { position: absolute; width: var(--d); aspect-ratio: 1; left: calc(50% - var(--d) / 2); top: calc(50% - var(--d) / 2);
   transform: rotate(var(--a)) translateY(-231.4%) rotate(calc(-1 * var(--a)));
   border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; }
-.disc img { width: 100%; border-radius: 50%; box-shadow: 0 .35rem 0 rgba(43,45,66,.12); transition: transform .18s cubic-bezier(.3,1.6,.5,1); }
-.disc:hover img, .disc:focus-visible img { transform: scale(1.12); }
-.disc:active img { transform: scale(.94); }
+.pic { display: block; aspect-ratio: 1; border-radius: 50%; background: url("img/discs.webp") 0 0 / 1400% 100% no-repeat; }
+.disc .pic { width: 100%; border-radius: 50%; box-shadow: 0 .35rem 0 rgba(43,45,66,.12); transition: transform .18s cubic-bezier(.3,1.6,.5,1); }
+.disc:hover .pic, .disc:focus-visible .pic { transform: scale(1.12); }
+.disc:active .pic { transform: scale(.94); }
 .buddy { position: absolute; width: 36%; left: 32%; top: 32%; }
 .face { display: block; overflow: visible; }
 .face .shut-eyes, .face .happy-eyes, .face .laugh { display: none; }
@@ -117,7 +119,7 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 .tour-head p { color: var(--ink-soft); max-width: 30rem; margin: 0; }
 .picker { display: flex; flex-wrap: wrap; gap: .55rem; margin: 2.5rem 0 2rem; padding: 0; }
 .picker button { width: 3.6rem; height: 3.6rem; border: 0; padding: 0; background: none; border-radius: 50%; cursor: pointer; position: relative; transition: transform .15s; }
-.picker button img { width: 100%; border-radius: 50%; }
+.picker button .pic { width: 100%; }
 .picker button:hover { transform: translateY(-3px); }
 .picker button[aria-selected="true"] { transform: translateY(-3px) scale(1.08); }
 .picker button[aria-selected="true"]::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: -.7rem; height: .3rem; border-radius: 3px; background: var(--ink); }
@@ -132,7 +134,7 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
   @keyframes flash { from { transform: translateY(.5rem); opacity: .4; } }
 }
 .noshot { display: grid; place-items: center; background: var(--night); color: #fff; text-align: center; padding: 2rem; }
-.noshot img { width: 30%; aspect-ratio: 1; margin: 0 auto 1rem; }
+.noshot .pic { width: 30%; margin: 0 auto 1rem; }
 .panel h3 { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: .75rem; }
 .panel .does { font-size: 1.15rem; }
 .learns { margin-top: 1.25rem; padding-top: 1.1rem; border-top: 2px dashed #EADBC0; }
@@ -223,7 +225,7 @@ footer p { margin: 0; max-width: 40rem; }
 <body>
 
 <div class="wrap bar">
-  <a class="brand" href="#top" id="top"><img src="img/icon-512.png" alt="">Little Orbit</a>
+  <a class="brand" href="#top" id="top"><img src="img/icon-96.png" alt="" width="96" height="96">Little Orbit</a>
   <nav aria-label="On this page">
     <a href="#tour">What's inside</a>
     <a href="#grown-ups">For grown-ups</a>
@@ -544,20 +546,25 @@ const ring = document.getElementById("ring");
 const picker = document.getElementById("picker");
 const screen = document.getElementById("screen");
 let current = 0;
+// All fourteen ring pictures are one image (img/discs.webp, 160 px each, in ring order): one download, not fourteen.
+const pic = i => `<span class="pic" style="background-position: ${(i * 100 / (acts.length - 1)).toFixed(4)}% 0"></span>`;
+// Screenshots come in two widths; the browser takes the 800 one on phones.
+const SIZES = "(max-width: 52rem) calc(100vw - 2.5rem), 40rem";
+const shotHTML = a => `<img src="img/shot-${a.shot}.webp" srcset="img/shot-${a.shot}-800.webp 800w, img/shot-${a.shot}.webp 1280w" sizes="${SIZES}" width="1280" height="800" decoding="async" alt="The ${a.name} activity in Little Orbit">`;
 
 acts.forEach((a, i) => {
   const d = document.createElement("button");
   d.className = "disc"; d.type = "button";
   d.style.setProperty("--a", (i * 360 / acts.length) + "deg");
   d.setAttribute("aria-label", a.name + ": see what it opens");
-  d.innerHTML = `<img src="img/disc-${a.id}.webp" alt="" width="160" height="160">`;
+  d.innerHTML = pic(i);
   d.addEventListener("click", () => go(i));
   ring.appendChild(d);
 
   const b = document.createElement("button");
   b.type = "button"; b.setAttribute("role", "tab"); b.id = "tab-" + a.id;
   b.setAttribute("aria-label", a.name); b.title = a.name;
-  b.innerHTML = `<img src="img/disc-${a.id}.webp" alt="" width="160" height="160">`;
+  b.innerHTML = pic(i);
   b.addEventListener("click", () => show(i));
   picker.appendChild(b);
 });
@@ -575,9 +582,7 @@ function show(i) {
   const a = acts[i];
   [...picker.children].forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
   document.getElementById("stage").setAttribute("aria-labelledby", "tab-" + a.id);
-  screen.innerHTML = a.shot
-    ? `<img src="img/shot-${a.shot}.webp" width="1280" height="800" alt="The ${a.name} activity in Little Orbit">`
-    : `<div class="noshot"><div><img src="img/disc-${a.id}.webp" alt="">${a.name}</div></div>`;
+  screen.innerHTML = a.shot ? shotHTML(a) : `<div class="noshot"><div>${pic(i)}${a.name}</div></div>`;
   document.getElementById("act-name").textContent = a.name;
   document.getElementById("act-does").textContent = a.does;
   document.getElementById("act-learns").textContent = a.learns;
@@ -624,8 +629,18 @@ hero.addEventListener("click", () => {
   hero.classList.add("giggle");
   clearTimeout(hero.t); hero.t = setTimeout(() => hero.classList.remove("giggle"), 1200);
 });
-// warm the cache so switching is instant
-acts.forEach(a => { if (a.shot) { const im = new Image(); im.src = `img/shot-${a.shot}.webp`; } });
+// Once the page has finished loading, fetch the other screenshots quietly, one at a time, so switching is
+// instant without competing with what is on screen.
+addEventListener("load", () => {
+  const rest = acts.filter(a => a.shot);
+  const next = () => {
+    const a = rest.shift(); if (!a) return;
+    const im = new Image(); im.sizes = SIZES;
+    im.srcset = `img/shot-${a.shot}-800.webp 800w, img/shot-${a.shot}.webp 1280w`;
+    im.onload = im.onerror = () => setTimeout(next, 150);
+  };
+  setTimeout(next, 800);
+});
 </script>
 </body>
 </html>
