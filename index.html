@@ -3,37 +3,607 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Little Orbit: a toddler's first tablet app</title>
+<title>Little Orbit: a first tablet for toddlers, with nothing to worry about</title>
+<meta name="claude:search" content="A landing page for parents about Little Orbit, a toddler tablet app. A bright cream page with a ring of round colorful activity pictures, a tour of each activity with screenshots, a night-sky section of parent controls, privacy notes, price and questions. Like an app marketing site or product homepage.">
+<meta name="description" content="Little Orbit turns a tablet into your toddler's own: one ring of big pictures and fourteen things to do. Nothing to read, no ads, nothing to buy, no internet. Pay once.">
+<meta property="og:title" content="Little Orbit: a first tablet for toddlers">
+<meta property="og:description" content="Fourteen gentle activities on one ring of pictures. No ads, no purchases, no accounts, no internet. Pay once.">
+<meta property="og:image" content="https://sirloin0.github.io/little-orbit-app/feature.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon-512.png">
+<link rel="preload" href="quicksand-bold.woff" as="font" type="font/woff" crossorigin>
 <style>
-  body { font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #2B2D42; background: #FFF8EC; margin: 0; }
-  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 .5rem; }
-  h2 { font-size: 1.3rem; margin: 2rem 0 .25rem; }
-  img { max-width: 100%; border-radius: 1rem; display: block; margin: 1.5rem 0; }
-  a { color: #1f6fe0; }
-  .lead { font-size: 1.2rem; }
+@font-face { font-family: "Quicksand"; src: url("quicksand-bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+
+:root {
+  --cream: #FFF8EC;
+  --paper: #FFFDF8;
+  --ink: #2B2D42;
+  --ink-soft: #5A5C70;
+  --night: #27305E;
+  --night-deep: #1D244A;
+  --yellow: #FFD233;
+  --red: #FF4B4B;
+  --blue: #3A8DFF;
+  --green: #35C768;
+  --teal: #18C5C2;
+  --purple: #9B5DE5;
+  --pink: #FF6FB5;
+  --orange: #FF9422;
+  --round: "Quicksand", "Nunito", "Varela Round", ui-rounded, system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 1.125rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+h1, h2, h3, .round { font-family: var(--round); font-weight: 700; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.4rem); line-height: 1.02; margin: 0 0 1.25rem; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.1; margin: 0 0 1rem; }
+h3 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 .35rem; }
+p { margin: 0 0 1rem; }
+.wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+.measure { max-width: 36rem; }
+section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
+
+/* ---------- top bar ---------- */
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0; }
+.brand { display: flex; align-items: center; gap: .6rem; font-family: var(--round); font-weight: 700; font-size: 1.3rem; text-decoration: none; }
+.brand img { width: 2.25rem; height: 2.25rem; border-radius: 22%; }
+.bar nav { display: flex; gap: 1.5rem; font-size: 1rem; }
+.bar nav a { text-decoration: none; color: var(--ink-soft); }
+.bar nav a:hover { color: var(--ink); }
+@media (max-width: 40rem) { .bar nav a:not(.get-link) { display: none; } }
+
+/* ---------- hero: the ring itself ---------- */
+.hero { padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(4rem, 8vw, 6rem); }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.hero .lead { font-size: clamp(1.15rem, 1.7vw, 1.3rem); color: var(--ink-soft); max-width: 31rem; }
+.promises { list-style: none; padding: 0; margin: 1.75rem 0 2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.promises li { font-family: var(--round); font-weight: 700; font-size: .98rem; background: var(--paper); border: 2px solid #F1E6D0; border-radius: 999px; padding: .35rem .9rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--round); font-weight: 700; font-size: 1.1rem; text-decoration: none;
+  background: var(--yellow); color: var(--ink); padding: .85rem 1.5rem; border-radius: 999px; box-shadow: 0 5px 0 #E3B200; transition: transform .12s, box-shadow .12s; }
+.btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 #E3B200; }
+.btn:active { transform: translateY(5px); box-shadow: 0 0 0 #E3B200; }
+.btn-quiet { background: none; box-shadow: none; padding-inline: .5rem; text-decoration: underline; text-decoration-color: #E8D9BB; }
+.btn-quiet:hover { transform: none; box-shadow: none; text-decoration-color: var(--ink); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.price-note { font-size: .95rem; color: var(--ink-soft); margin-top: 1rem; }
+
+.ring { position: relative; width: min(100%, 34rem); aspect-ratio: 1; margin-inline: auto; --r: 40.5%; --d: 17.5%; }
+.ring::before { content: ""; position: absolute; inset: calc(50% - var(--r)); border-radius: 50%; border: 3px solid #F0E4CC; }
+.disc { position: absolute; width: var(--d); aspect-ratio: 1; left: calc(50% - var(--d) / 2); top: calc(50% - var(--d) / 2);
+  transform: rotate(var(--a)) translateY(-231.4%) rotate(calc(-1 * var(--a)));
+  border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; }
+.disc img { width: 100%; border-radius: 50%; box-shadow: 0 .35rem 0 rgba(43,45,66,.12); transition: transform .18s cubic-bezier(.3,1.6,.5,1); }
+.disc:hover img, .disc:focus-visible img { transform: scale(1.12); }
+.disc:active img { transform: scale(.94); }
+.buddy { position: absolute; width: 36%; left: 32%; top: 32%; }
+.face { display: block; overflow: visible; }
+.face .shut-eyes, .face .happy-eyes, .face .laugh { display: none; }
+.face.blink .open-eyes, .face.giggle .open-eyes, .face.giggle .smile { display: none; }
+.face.blink:not(.giggle) .shut-eyes, .face.giggle .happy-eyes, .face.giggle .laugh { display: inline; }
+.face .open-eyes { transition: transform .25s ease-out; }
+.face .body { transform-box: view-box; transform-origin: 50% 50%; }
+.ring .buddy { cursor: pointer; }
+.face.giggle .body { animation: squish .5s cubic-bezier(.3,1.8,.5,1); }
+@keyframes squish { 0% { transform: scale(.86, 1.12); } 100% { transform: none; } }
+.ring-hint { text-align: center; margin: 1.5rem 0 0; font-size: .95rem; color: var(--ink-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .buddy { animation: breathe 4.5s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.035) translateY(-2%); } }
+}
+@media (max-width: 52rem) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .ring { width: min(100%, 26rem); margin-top: 1rem; }
+}
+
+/* ---------- worries ---------- */
+.worries { background: var(--paper); }
+.worry-list { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.75rem 4rem; }
+.worry-list li { display: grid; grid-template-columns: 1.1rem 1fr; gap: 0 1.1rem; }
+.worry-list .dot { width: 1.1rem; height: 1.1rem; border-radius: 50%; margin-top: .55rem; }
+.worry-list q { display: block; font-family: var(--round); font-weight: 700; font-size: 1.25rem; line-height: 1.3; margin: .3rem 0 .45rem; quotes: "\201C" "\201D" "\2018" "\2019"; }
+.worry-list p { color: var(--ink-soft); margin: 0; }
+@media (max-width: 48rem) { .worry-list { grid-template-columns: 1fr; gap: 2.25rem; } }
+
+/* ---------- walkthrough ---------- */
+.tour-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; }
+.tour-head p { color: var(--ink-soft); max-width: 30rem; margin: 0; }
+.picker { display: flex; flex-wrap: wrap; gap: .55rem; margin: 2.5rem 0 2rem; padding: 0; }
+.picker button { width: 3.6rem; height: 3.6rem; border: 0; padding: 0; background: none; border-radius: 50%; cursor: pointer; position: relative; transition: transform .15s; }
+.picker button img { width: 100%; border-radius: 50%; }
+.picker button:hover { transform: translateY(-3px); }
+.picker button[aria-selected="true"] { transform: translateY(-3px) scale(1.08); }
+.picker button[aria-selected="true"]::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: -.7rem; height: .3rem; border-radius: 3px; background: var(--ink); }
+.stage { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+.tablet { background: var(--ink); border-radius: clamp(1rem, 2.6vw, 1.75rem); padding: clamp(.6rem, 1.5vw, 1rem); box-shadow: 0 1.25rem 0 rgba(43,45,66,.08); }
+.tablet img, .tablet .noshot { border-radius: clamp(.4rem, 1vw, .7rem); aspect-ratio: 16 / 10; width: 100%; object-fit: cover; }
+.noshot { display: grid; place-items: center; background: var(--night); color: #fff; text-align: center; padding: 2rem; }
+.noshot img { width: 30%; aspect-ratio: 1; margin: 0 auto 1rem; }
+.panel h3 { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: .75rem; }
+.panel .does { font-size: 1.15rem; }
+.learns { margin-top: 1.25rem; padding-top: 1.1rem; border-top: 2px dashed #EADBC0; }
+.learns h4 { font-family: var(--round); font-weight: 700; font-size: 1rem; margin: 0 0 .35rem; color: var(--ink-soft); }
+.learns p { margin: 0; }
+.tour-nav { display: flex; gap: .6rem; margin-top: 1.75rem; }
+.tour-nav button { font: 700 1rem var(--round); color: var(--ink); background: var(--paper); border: 2px solid #EADBC0; border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer; }
+.tour-nav button:hover { border-color: var(--ink); }
+@media (max-width: 52rem) { .stage { grid-template-columns: 1fr; } .picker button { width: 3.1rem; height: 3.1rem; } }
+
+/* ---------- small hands ---------- */
+.hands-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 3rem; margin-top: 3rem; }
+.hands-grid > div { border-top: 5px solid var(--c); padding-top: 1.1rem; }
+.hands-grid p { color: var(--ink-soft); margin: 0; }
+@media (max-width: 52rem) { .hands-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 34rem) { .hands-grid { grid-template-columns: 1fr; } }
+
+/* ---------- grown-ups: after bedtime ---------- */
+.night { background: radial-gradient(ellipse 80% 60% at 85% 0%, #34407A 0%, var(--night) 55%, var(--night-deep) 100%); color: #F4F1FF; position: relative; overflow: hidden; }
+.night h2 { color: #fff; }
+.night .measure > p { color: #C9CDEA; }
+.night .moon { position: absolute; right: clamp(1rem, 7vw, 6rem); top: clamp(2.5rem, 6vw, 4.5rem); width: clamp(4.5rem, 9vw, 7rem); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #FFF1B8, #FFE07A 70%); box-shadow: 0 0 0 1.2rem rgba(255,224,122,.08), 0 0 0 2.6rem rgba(255,224,122,.05); }
+.night .stars { position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(1.5px 1.5px at 12% 22%, #fff9, transparent), radial-gradient(1.5px 1.5px at 33% 12%, #fff8, transparent),
+  radial-gradient(1px 1px at 58% 28%, #fff9, transparent), radial-gradient(1.5px 1.5px at 72% 52%, #fff6, transparent),
+  radial-gradient(1px 1px at 22% 64%, #fff7, transparent), radial-gradient(1.5px 1.5px at 90% 78%, #fff6, transparent),
+  radial-gradient(1px 1px at 46% 86%, #fff5, transparent), radial-gradient(1px 1px at 8% 90%, #fff7, transparent); }
+.night .wrap { position: relative; }
+.gate { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem 2.25rem; align-items: center; margin: 3rem 0 3.5rem; background: rgba(255,255,255,.06); border-radius: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); max-width: 46rem; }
+.gear { width: 5rem; height: 5rem; border-radius: 50%; background: rgba(255,255,255,.12); display: grid; place-items: center; }
+.gear svg { width: 2.7rem; height: 2.7rem; fill: #E8EAFB; }
+.gate h3 { color: #fff; }
+.gate p { color: #C9CDEA; margin: 0; }
+.gate .spelled { font-family: var(--round); color: var(--yellow); white-space: nowrap; }
+.controls { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3.5rem; }
+.controls h3 { color: #fff; font-size: 1.2rem; }
+.controls p { color: #C9CDEA; margin: 0; }
+@media (max-width: 44rem) { .controls { grid-template-columns: 1fr; } .gate { grid-template-columns: 1fr; } }
+
+/* ---------- privacy ---------- */
+.privacy .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.privacy-big { font-family: var(--round); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; margin: 0; }
+.nolist { list-style: none; padding: 0; margin: 0; }
+.nolist li { padding: .9rem 0; border-bottom: 2px dashed #EADBC0; }
+.nolist li:last-child { border-bottom: 0; }
+.nolist strong { font-family: var(--round); font-size: 1.15rem; display: block; }
+.nolist span { color: var(--ink-soft); }
+@media (max-width: 48rem) { .privacy .wrap { grid-template-columns: 1fr; } }
+
+/* ---------- story ---------- */
+.story { background: var(--paper); }
+.story .wrap { display: grid; grid-template-columns: 14rem 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.story .buddy-still { width: 100%; max-width: 14rem; }
+.story blockquote { margin: 0; font-size: 1.2rem; line-height: 1.7; max-width: 38rem; }
+.story blockquote p { margin-bottom: 1.1rem; }
+.story cite { font-style: normal; font-family: var(--round); font-weight: 700; color: var(--ink-soft); }
+@media (max-width: 44rem) { .story .wrap { grid-template-columns: 1fr; } .story .buddy-still { max-width: 8rem; } }
+
+/* ---------- get it ---------- */
+.get { text-align: center; }
+.get .measure { margin-inline: auto; }
+.price { font-family: var(--round); font-weight: 700; font-size: clamp(3.5rem, 9vw, 6rem); line-height: 1; margin: 1.5rem 0 .25rem; }
+.price-sub { color: var(--ink-soft); margin-bottom: 2.5rem; }
+.stores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: 54rem; margin: 0 auto; text-align: left; }
+.store { background: var(--paper); border: 2px solid #F1E6D0; border-radius: 1.4rem; padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; }
+.store h3 { font-size: 1.25rem; }
+.store p { color: var(--ink-soft); font-size: 1rem; flex: 1; }
+.store .soon { font-family: var(--round); font-weight: 700; font-size: .95rem; color: var(--ink-soft); background: var(--cream); border-radius: 999px; padding: .45rem .9rem; align-self: start; }
+.store a.btn { align-self: start; font-size: 1rem; padding: .6rem 1.1rem; }
+@media (max-width: 48rem) { .stores { grid-template-columns: 1fr; } }
+
+/* ---------- questions ---------- */
+.faq { max-width: 46rem; margin-top: 2.5rem; }
+.faq details { border-bottom: 2px dashed #EADBC0; }
+.faq summary { cursor: pointer; list-style: none; padding: 1.15rem 2.5rem 1.15rem 0; font-family: var(--round); font-weight: 700; font-size: 1.2rem; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: .4rem; top: 50%; width: 1.3rem; height: 1.3rem; margin-top: -.65rem; border-radius: 50%;
+  background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 8l4 4 4-4' fill='none' stroke='%232B2D42' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat; transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(180deg); }
+.faq details > p { color: var(--ink-soft); margin: 0 0 1.25rem; }
+
+footer { padding: 3rem 0 4rem; font-size: .95rem; color: var(--ink-soft); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; border-top: 2px solid #F0E4CC; padding-top: 2rem; }
+footer p { margin: 0; max-width: 40rem; }
 </style>
 </head>
 <body>
-<main>
-<h1>Little Orbit</h1>
-<p class="lead">Fourteen things for a toddler to do on a tablet or phone, on one ring of pictures.
-Nothing to read. No ads, no purchases inside, no accounts, no internet.</p>
-<img src="feature.png" alt="The Little Orbit home ring: a smiling yellow friend in the middle of a circle of round pictures">
 
-<h2>Why I made it</h2>
-<p>I wanted to hand my youngest son an old tablet and not worry about what he would find on it. Every app I
-tried for his age had ads, a subscription, or a shop behind a "parents only" button he learned to press in
-a day. So I made the thing I wanted: letters and numbers to trace, colours to mix, a shape sorter, a body to
-point at, a board of real animal sounds, a xylophone, finger paint, balloons, matching cards, fireworks and
-a silly camera. A voice says everything, so he does not need to read, and nothing he does can go wrong.</p>
+<div class="wrap bar">
+  <a class="brand" href="#top" id="top"><img src="img/icon-512.png" alt="">Little Orbit</a>
+  <nav aria-label="On this page">
+    <a href="#tour">What's inside</a>
+    <a href="#grown-ups">For grown-ups</a>
+    <a href="#questions">Questions</a>
+    <a class="get-link" href="#get">Get it</a>
+  </nav>
+</div>
 
-<h2>For grown-ups</h2>
-<p>A hidden screen (hold the gear, then press three numbers a toddler cannot read) lets you choose which
-activities are offered, cap the volume, set a play-time limit with a rest, and keep your child inside the
-app by making it the home screen or pinning it.</p>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Hand over the tablet without the worry.</h1>
+      <p class="lead">Little Orbit turns a tablet into your toddler's very own: one ring of big, bright pictures and fourteen things to do behind them. Letters, counting, colors, animal sounds, finger paint and more, all spoken aloud, so little ones can play before they can read.</p>
+      <ul class="promises" aria-label="What Little Orbit never has">
+        <li>No ads</li><li>Nothing to buy inside</li><li>No accounts</li><li>No internet needed</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn" href="#get">Get Little Orbit</a>
+        <a class="btn btn-quiet" href="#tour">Take the tour</a>
+      </div>
+      <p class="price-note">One payment of $2.99. For ages 1 to 5.</p>
+    </div>
 
-<p><a href="privacy.html">Privacy policy</a> (short: it collects nothing).</p>
-</main>
+    <div>
+    <div class="ring" id="ring" aria-label="The Little Orbit home screen. Choose a picture to see what it opens.">
+      <svg class="buddy face" viewBox="-112 -112 224 224" role="img" aria-label="The smiling friend in the middle of the ring. Tap to tickle.">
+        <g class="body">
+          <circle cy="8" r="101" fill="rgba(0,0,0,.13)"/>
+          <circle r="100" fill="#FFD233"/>
+          <circle cx="-5" cy="-18" r="80" fill="rgba(255,255,255,.15)"/>
+          <circle cx="-56" cy="20" r="15" fill="#FF6FB5" opacity=".55"/><circle cx="56" cy="20" r="15" fill="#FF6FB5" opacity=".55"/>
+          <g class="open-eyes"><circle cx="-34" cy="-14" r="13" fill="#2B2D42"/><circle cx="34" cy="-14" r="13" fill="#2B2D42"/>
+            <circle cx="-29.5" cy="-18.9" r="4.4" fill="#fff"/><circle cx="38.5" cy="-18.9" r="4.4" fill="#fff"/></g>
+          <g class="shut-eyes" fill="none" stroke="#2B2D42" stroke-width="7" stroke-linecap="round">
+            <path d="M-21.8-10.9A13 9.1 0 0 1-46.2-10.9M46.2-10.9A13 9.1 0 0 1 21.8-10.9"/></g>
+          <g class="happy-eyes" fill="none" stroke="#2B2D42" stroke-width="7" stroke-linecap="round">
+            <path d="M-46.2-17.1A13 9.1 0 0 1-21.8-17.1M21.8-17.1A13 9.1 0 0 1 46.2-17.1"/></g>
+          <path class="smile" d="M27.2 34.5A30 20 0 0 1-27.2 34.5" fill="none" stroke="#2B2D42" stroke-width="7.5" stroke-linecap="round"/>
+          <g class="laugh"><path d="M-30 30Q0 27 30 30C30 70 -30 70 -30 30Z" fill="#2B2D42"/>
+            <path d="M-21 55A21 21 0 0 1 21 55C14 62 -14 62 -21 55Z" fill="#FF4B4B"/></g>
+        </g>
+      </svg>
+      <!-- discs are placed by the script below, from the same list as the tour -->
+    </div>
+    <p class="ring-hint">This is the whole home screen. Tap a picture to see what it opens.</p>
+    </div>
+  </div>
+</header>
+
+<section class="worries" aria-labelledby="worries-h">
+  <div class="wrap">
+    <div class="measure">
+      <h2 id="worries-h">Made for the moments every parent knows</h2>
+      <p>Most apps for little ones are built to keep them tapping and to get something from you. Little Orbit is built the other way round.</p>
+    </div>
+    <ul class="worry-list">
+      <li>
+        <span class="dot" style="background:var(--red)"></span>
+        <div><q>Wait, why is there an ad for a casino game?</q>
+        <p>There are no ads in Little Orbit. Not one, not ever, not even for our own things.</p></div>
+      </li>
+      <li>
+        <span class="dot" style="background:var(--yellow)"></span>
+        <div><q>They found the <q>parents only</q> button in a day.</q>
+        <p>The grown-ups' corner needs a two-second hold and then three numbers written out in words. Toddlers can't read them, so they can't get in.</p></div>
+      </li>
+      <li>
+        <span class="dot" style="background:var(--green)"></span>
+        <div><q>Somehow they're in my email again.</q>
+        <p>Little Orbit can become the tablet's home screen and pin itself in place, so little fingers stay inside the ring and out of your settings, store and messages.</p></div>
+      </li>
+      <li>
+        <span class="dot" style="background:var(--blue)"></span>
+        <div><q>They can't read the instructions yet.</q>
+        <p>They don't need to. A friendly voice says every question and names every picture they touch.</p></div>
+      </li>
+      <li>
+        <span class="dot" style="background:var(--purple)"></span>
+        <div><q>The game said <q>you lost</q> and then came the tears.</q>
+        <p>There's nothing to lose. No scores, no timers, no game over. A wrong tap gets a gentle wobble and another go; a right one gets stars and cheering.</p></div>
+      </li>
+      <li>
+        <span class="dot" style="background:var(--pink)"></span>
+        <div><q>Just five more minutes. Please?</q>
+        <p>Set a play-time limit. When it's up, the friend in the middle falls asleep and the tablet rests for a while. The tablet says it's time, so you don't have to.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="tour" aria-labelledby="tour-h">
+  <div class="wrap">
+    <div class="tour-head">
+      <h2 id="tour-h">A walk around the ring</h2>
+      <p>Every picture on the ring opens one activity. Here's what your child does in each, and what they pick up along the way.</p>
+    </div>
+    <div class="picker" role="tablist" aria-label="Activities" id="picker"></div>
+    <div class="stage" role="tabpanel" id="stage" aria-live="polite">
+      <div class="tablet" id="screen"></div>
+      <div class="panel">
+        <h3 id="act-name"></h3>
+        <p class="does" id="act-does"></p>
+        <div class="learns">
+          <h4>What they're learning</h4>
+          <p id="act-learns"></p>
+        </div>
+        <div class="tour-nav">
+          <button type="button" id="prev">Previous</button>
+          <button type="button" id="next">Next activity</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hands" aria-labelledby="hands-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="measure">
+      <h2 id="hands-h">Built for small hands and short attention spans</h2>
+      <p>Toddlers don't tap the way grown-ups do. They press, smear, rest a palm on the glass, and use three fingers at once. Little Orbit is made for that.</p>
+    </div>
+    <div class="hands-grid">
+      <div style="--c: var(--red)"><h3>Big targets</h3><p>Every button is big and round, and answers the moment a finger lands. No precise "click" needed.</p></div>
+      <div style="--c: var(--blue)"><h3>Palms welcome</h3><p>A resting hand or several fingers at once won't confuse it or open something by accident.</p></div>
+      <div style="--c: var(--yellow)"><h3>A voice for everything</h3><p>Every prompt is spoken and every picture says its name. If they wander off, the question is asked again.</p></div>
+      <div style="--c: var(--green)"><h3>Always a way home</h3><p>A home button sits in the same corner of every screen and brings them back to the ring.</p></div>
+      <div style="--c: var(--purple)"><h3>Gentle by design</h3><p>Soft colors, kind sounds, no flashing rewards or sticky loops. It's play, not a slot machine.</p></div>
+      <div style="--c: var(--teal)"><h3>Fine on older tablets</h3><p>Runs smoothly on the hand-me-down tablet in the drawer: Android 5 and newer, Fire tablets, and iPads on iOS 16 and up.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="night" id="grown-ups" aria-labelledby="grown-h">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="measure">
+      <h2 id="grown-h">For you, after bedtime</h2>
+      <p>Everything you can change lives in one quiet place your toddler can't reach. Set it up once and hand it over.</p>
+    </div>
+
+    <div class="gate">
+      <div class="gear" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.3 7.3 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .3.2.4.5.4h4c.3 0 .5-.1.5-.4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+      </div>
+      <div>
+        <h3>How to get in</h3>
+        <p>Hold the faint gear in the corner of the home screen for two seconds. It asks for three numbers in words, like <span class="spelled">seven, two, five</span>. Press them and you're in.</p>
+      </div>
+    </div>
+
+    <ul class="controls">
+      <li><h3>Choose what's on the ring</h3><p>Take off anything you'd rather not offer yet. The ring closes up around what's left.</p></li>
+      <li><h3>Set a play-time limit</h3><p>When time's up the friend falls asleep and the tablet rests for a quarter of that time, at least five minutes.</p></li>
+      <li><h3>Cap the volume</h3><p>Choose the loudest it can ever go, so the drum kit at 6 a.m. stays bearable.</p></li>
+      <li><h3>Keep them inside Little Orbit</h3><p>Make it the home screen, pin it to the screen, or both. The usual way out of apps simply isn't there.</p></li>
+      <li><h3>Add their name</h3><p>It appears under the friend in the middle, so the ring feels like theirs.</p></li>
+      <li><h3>Keep their masterpieces</h3><p>Copy the paintings and photos they kept into your gallery, or clear them out when it's time.</p></li>
+      <li><h3>Quiet the voice</h3><p>Turn the spoken names and praise off for a quieter play session.</p></li>
+      <li><h3>Videos, only if you want them</h3><p>An optional Videos picture can open the YouTube Kids app if you've installed it. It's off the ring with one tap.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="privacy" aria-labelledby="priv-h">
+  <div class="wrap">
+    <div>
+      <h2 id="priv-h">Nothing leaves the tablet</h2>
+      <p class="privacy-big">Little Orbit doesn't even ask the tablet for internet access. It couldn't send anything anywhere if it tried.</p>
+    </div>
+    <ul class="nolist">
+      <li><strong>No data collected</strong><span>No analytics, no tracking, no profiles. We don't know who uses it.</span></li>
+      <li><strong>No accounts or sign-ups</strong><span>Install it and play. There's no email to give and nothing to log into.</span></li>
+      <li><strong>Photos stay put</strong><span>Pictures from the camera and paintings stay on your tablet, and the camera only turns on after a grown-up allows it.</span></li>
+      <li><strong>Works anywhere</strong><span>Planes, car rides, grandma's house with no Wi-Fi. Everything is already inside.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <svg class="buddy-still face" viewBox="-112 -112 224 224" aria-hidden="true">
+        <g class="body">
+          <circle cy="8" r="101" fill="rgba(0,0,0,.13)"/>
+          <circle r="100" fill="#FFD233"/>
+          <circle cx="-5" cy="-18" r="80" fill="rgba(255,255,255,.15)"/>
+          <circle cx="-56" cy="20" r="15" fill="#FF6FB5" opacity=".55"/><circle cx="56" cy="20" r="15" fill="#FF6FB5" opacity=".55"/>
+          <g class="open-eyes"><circle cx="-34" cy="-14" r="13" fill="#2B2D42"/><circle cx="34" cy="-14" r="13" fill="#2B2D42"/>
+            <circle cx="-29.5" cy="-18.9" r="4.4" fill="#fff"/><circle cx="38.5" cy="-18.9" r="4.4" fill="#fff"/></g>
+          <g class="shut-eyes" fill="none" stroke="#2B2D42" stroke-width="7" stroke-linecap="round">
+            <path d="M-21.8-10.9A13 9.1 0 0 1-46.2-10.9M46.2-10.9A13 9.1 0 0 1 21.8-10.9"/></g>
+          <g class="happy-eyes" fill="none" stroke="#2B2D42" stroke-width="7" stroke-linecap="round">
+            <path d="M-46.2-17.1A13 9.1 0 0 1-21.8-17.1M21.8-17.1A13 9.1 0 0 1 46.2-17.1"/></g>
+          <path class="smile" d="M27.2 34.5A30 20 0 0 1-27.2 34.5" fill="none" stroke="#2B2D42" stroke-width="7.5" stroke-linecap="round"/>
+          <g class="laugh"><path d="M-30 30Q0 27 30 30C30 70 -30 70 -30 30Z" fill="#2B2D42"/>
+            <path d="M-21 55A21 21 0 0 1 21 55C14 62 -14 62 -21 55Z" fill="#FF4B4B"/></g>
+        </g>
+      </svg>
+    <div>
+      <h2 id="story-h">Why I made it</h2>
+      <blockquote>
+        <p>I wanted to hand my youngest son an old tablet and not worry about what he'd find on it. Every app I tried for his age had ads, a subscription, or a shop behind a "parents only" button he learned to press in a day.</p>
+        <p>So I made the thing I wanted: letters and numbers to trace, colors to mix, a shape sorter, a body to point at, a board of real animal sounds, a xylophone, finger paint, balloons, matching cards, fireworks and a silly camera. A voice says everything, so he doesn't need to read, and nothing he does can go wrong.</p>
+        <p>It's the app I'm happy to see in his hands. I hope it's that for your family too.</p>
+        <cite>Nicholas, Little Orbit's maker, and a dad</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="get" aria-labelledby="get-h">
+  <div class="wrap">
+    <div class="measure">
+      <h2 id="get-h">Pay once. Keep it forever.</h2>
+      <p>No subscription, no "premium" level, no coins. Everything on this page is included.</p>
+    </div>
+    <p class="price">$2.99</p>
+    <p class="price-sub">One payment, every activity, every update.</p>
+    <div class="stores">
+      <div class="store">
+        <h3>Android tablets and phones</h3>
+        <p>Android 5.0 and newer, so older tablets too. From Google Play.</p>
+        <span class="soon">Coming soon</span>
+      </div>
+      <div class="store">
+        <h3>Amazon Fire tablets</h3>
+        <p>Fire tablets big and small. From the Amazon Appstore.</p>
+        <span class="soon">Coming soon</span>
+      </div>
+      <div class="store">
+        <h3>iPad</h3>
+        <p>iPads on iOS 16 and newer, including the 5th generation. From the App Store.</p>
+        <span class="soon">Coming soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="questions" aria-labelledby="q-h" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="q-h">Questions parents ask</h2>
+    <div class="faq">
+      <details><summary>What age is it for?</summary>
+        <p>Roughly 1 to 5. The youngest will pop balloons, bang the drum and touch animals to hear them. Older toddlers and preschoolers trace letters, count, mix colors and play matching games with up to 12 cards.</p></details>
+      <details><summary>Does it need Wi-Fi?</summary>
+        <p>No. Everything is inside the app, so it works on a plane, in the car or anywhere else. The only exception is the optional Videos picture, which opens the separate YouTube Kids app.</p></details>
+      <details><summary>Are there really no ads or extra purchases?</summary>
+        <p>Really. You pay once and get every activity. There are no ads, no in-app purchases, no subscriptions and no accounts.</p></details>
+      <details><summary>Can my child get out of the app?</summary>
+        <p>Not if you don't want them to. You can make Little Orbit the tablet's home screen and pin it in place from the grown-ups' corner. On an iPad, Apple's Guided Access does the same job.</p></details>
+      <details><summary>Is the camera safe?</summary>
+        <p>The camera only works after a grown-up allows it, and photos are kept on the tablet. Nothing is uploaded or shared, because the app has no internet access at all.</p></details>
+      <details><summary>Will it run on our old tablet?</summary>
+        <p>Very likely. It was made for a hand-me-down tablet and runs smoothly on Android 5 and newer, Amazon Fire tablets, and iPads on iOS 16 and up.</p></details>
+      <details><summary>Do I have to use the Videos picture?</summary>
+        <p>No. It's optional, and you can take it off the ring in the grown-ups' corner. YouTube Kids is Google's app with its own settings; Little Orbit isn't connected with or endorsed by Google or YouTube.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Little Orbit is made by Nicholas Durkee. Questions or ideas: <a href="mailto:ndurkee98@gmail.com">ndurkee98@gmail.com</a>. <a href="privacy.html">Privacy policy</a> (short version: it collects nothing).</p>
+    <p>Pictures by Twemoji, CC BY 4.0.</p>
+  </div>
+</footer>
+
+<script>
+const acts = [
+  { id: "letters", name: "Letters", shot: "letters",
+    does: "Touch a letter and it fills the screen with its picture: \u201cA is for apple.\u201d Watch how the letter is written, then trace it with a finger. Later the voice asks, \u201cCan you find the letter B?\u201d",
+    learns: "Letter names and their sounds, the shape of each letter, and the first steps of writing." },
+  { id: "numbers", name: "Numbers", shot: "numbers",
+    does: "Count bees, balls and more by touching each one while the voice counts along. Trace each number, then play \u201cCan you find the number three?\u201d",
+    learns: "Counting one thing at a time, recognizing numerals, and matching a number to an amount." },
+  { id: "colors", name: "Colors", shot: "colors",
+    does: "Touch a paint blob and the whole screen floods with that color and things that are that color. Find a color among floating balloons, or drag two paints together and watch them mix.",
+    learns: "Color names, sorting by color, and the magic of red and yellow making orange." },
+  { id: "shapes", name: "Shapes", shot: "shapes",
+    does: "A wooden shape sorter: drag each piece into its hole. Then, \u201cCan you find the red triangle?\u201d",
+    learns: "Shape names, matching, and the hand control it takes to drag something exactly where it goes." },
+  { id: "body", name: "My body", shot: "body",
+    does: "A child drawn big on the screen. Touch the eyes, ears, nose, hair, hands, tummy, knees or toes and each one moves, says its name and what it's for. Then, \u201cWhere is the nose?\u201d",
+    learns: "Body part words, and that eyes are for seeing and ears for hearing. Great for \u201cwhere's your nose?\u201d games off the screen too." },
+  { id: "sounds", name: "Sounds", shot: "sounds",
+    does: "A sound board of 59 real recordings: farm animals, wild animals, things that go, instruments and everyday sounds. Each one shows its picture and says its name.",
+    learns: "New words, what a cow, a fire engine or a saxophone really sound like, and lots of animal noises to copy." },
+  { id: "music", name: "Music", shot: "music",
+    does: "A rainbow xylophone, a drum kit, and three little songs that play themselves so your child can follow along.",
+    learns: "Rhythm, high and low notes, and cause and effect: I tap, it sings." },
+  { id: "paint", name: "Paint", shot: "paint",
+    does: "Finger painting with no mess: ten paint pots (one is a rainbow), three brush sizes, picture stamps, a sponge, and fresh paper whenever they like. Keep a picture with one touch.",
+    learns: "Creativity, color mixing and the finger control that comes before holding a crayon." },
+  { id: "bubbles", name: "Balloons", shot: "bubbles",
+    does: "Balloons float up the screen, some carrying little animals. Touch one and it pops.",
+    learns: "Hand-eye coordination for the very youngest. It's often the first thing a one-year-old figures out." },
+  { id: "memory", name: "Matching", shot: "memory",
+    does: "Turn over cards to find the pairs. It starts with just four cards and grows to twelve as your child gets the hang of it.",
+    learns: "Memory, attention, and turn-by-turn thinking." },
+  { id: "fireworks", name: "Fireworks", shot: "fireworks",
+    does: "A night sky over a sleepy town. Touch anywhere and a firework bursts there, sometimes a heart or a star.",
+    learns: "Pure cause and effect, and a calm, pretty way to wind down." },
+  { id: "videos", name: "Videos (optional)", shot: null,
+    does: "If you've installed YouTube Kids, this picture opens it, and a home button floats on top to come back to the ring. It only shows up where it can work, and one setting takes it away.",
+    learns: "Whatever you choose: YouTube Kids has its own parental settings for age and content." },
+  { id: "photos", name: "My pictures", shot: null,
+    does: "The photos and paintings your child chose to keep, big and easy to flip through.",
+    learns: "Pride in what they made, and a reason to show you." },
+  { id: "camera", name: "Camera", shot: null,
+    does: "A silly photo booth with nine live effects at once: thermal, mirror, x-ray, kaleidoscope, a light tunnel, squeeze, twirl, stretch and plain. Pick one, press the big red button, \u201c3, 2, 1\u201d, click.",
+    learns: "Seeing themselves, faces and feelings, and a lot of giggling. Photos stay on the tablet." },
+];
+
+const ring = document.getElementById("ring");
+const picker = document.getElementById("picker");
+const screen = document.getElementById("screen");
+let current = 0;
+
+acts.forEach((a, i) => {
+  const d = document.createElement("button");
+  d.className = "disc"; d.type = "button";
+  d.style.setProperty("--a", (i * 360 / acts.length) + "deg");
+  d.setAttribute("aria-label", a.name + ": see what it opens");
+  d.innerHTML = `<img src="img/disc-${a.id}.webp" alt="" width="160" height="160">`;
+  d.addEventListener("click", () => { show(i); document.getElementById("tour").scrollIntoView(); picker.children[i].focus({ preventScroll: true }); });
+  ring.appendChild(d);
+
+  const b = document.createElement("button");
+  b.type = "button"; b.setAttribute("role", "tab"); b.id = "tab-" + a.id;
+  b.setAttribute("aria-label", a.name); b.title = a.name;
+  b.innerHTML = `<img src="img/disc-${a.id}.webp" alt="" width="160" height="160">`;
+  b.addEventListener("click", () => show(i));
+  picker.appendChild(b);
+});
+
+picker.addEventListener("keydown", e => {
+  const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (!k) return;
+  e.preventDefault();
+  show((current + k + acts.length) % acts.length);
+  picker.children[current].focus();
+});
+
+function show(i) {
+  current = i;
+  const a = acts[i];
+  [...picker.children].forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
+  document.getElementById("stage").setAttribute("aria-labelledby", "tab-" + a.id);
+  screen.innerHTML = a.shot
+    ? `<img src="img/shot-${a.shot}.webp" width="1280" height="800" alt="The ${a.name} activity in Little Orbit">`
+    : `<div class="noshot"><div><img src="img/disc-${a.id}.webp" alt="">${a.name}</div></div>`;
+  document.getElementById("act-name").textContent = a.name;
+  document.getElementById("act-does").textContent = a.does;
+  document.getElementById("act-learns").textContent = a.learns;
+}
+document.getElementById("prev").onclick = () => show((current - 1 + acts.length) % acts.length);
+document.getElementById("next").onclick = () => show((current + 1) % acts.length);
+show(0);
+
+// The friend: blinks like the app (every 2.2 to 5.5 s, sometimes twice), watches the pointer, giggles when tapped.
+const faces = [...document.querySelectorAll(".face")];
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+faces.forEach(f => {
+  const blink = () => {
+    f.classList.add("blink");
+    setTimeout(() => f.classList.remove("blink"), 160);
+    setTimeout(blink, Math.random() < 0.2 ? 300 : 2200 + Math.random() * 3300);
+  };
+  setTimeout(blink, 1200 + Math.random() * 2000);
+});
+if (!still) addEventListener("pointermove", e => {
+  faces.forEach(f => {
+    const b = f.getBoundingClientRect(), r = b.width / 2;
+    const dx = e.clientX - (b.left + r), dy = e.clientY - (b.top + r), d = Math.hypot(dx, dy);
+    if (d < 1) return;
+    const k = Math.min(1, d / (r * 3)) / d * 12;
+    f.querySelector(".open-eyes").style.transform = `translate(${dx * k}px, ${dy * k}px)`;
+  });
+});
+const hero = document.querySelector(".ring .buddy");
+hero.addEventListener("click", () => {
+  hero.classList.remove("giggle"); void hero.getBBox();
+  hero.classList.add("giggle");
+  clearTimeout(hero.t); hero.t = setTimeout(() => hero.classList.remove("giggle"), 1200);
+});
+// warm the cache so switching is instant
+acts.forEach(a => { if (a.shot) { const im = new Image(); im.src = `img/shot-${a.shot}.webp`; } });
+</script>
 </body>
 </html>
