@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Orbit: informativa sulla privacy</title>
+<style>
+  body { font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #2B2D42; background: #FFF8EC; margin: 0; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .25rem; }
+  h2 { font-size: 1.25rem; margin: 2rem 0 .25rem; }
+  .date { color: #5B5E73; margin: 0 0 1.5rem; }
+  .short { background: #fff; border-radius: 1rem; padding: 1rem 1.25rem; }
+  a { color: #1f6fe0; }
+</style>
+<!-- i18n:head -->
+<link rel="canonical" href="https://sirloin0.github.io/little-orbit-app/it/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page of this site, nothing is loaded from it -->
+<link rel="alternate" hreflang="en" href="https://sirloin0.github.io/little-orbit-app/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page of this site, nothing is loaded from it -->
+<link rel="alternate" hreflang="es" href="https://sirloin0.github.io/little-orbit-app/es/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page of this site, nothing is loaded from it -->
+<link rel="alternate" hreflang="pt-BR" href="https://sirloin0.github.io/little-orbit-app/pt-br/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page of this site, nothing is loaded from it -->
+<link rel="alternate" hreflang="fr" href="https://sirloin0.github.io/little-orbit-app/fr/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page of this site, nothing is loaded from it -->
+<link rel="alternate" hreflang="de" href="https://sirloin0.github.io/little-orbit-app/de/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page of this site, nothing is loaded from it -->
+<link rel="alternate" hreflang="it" href="https://sirloin0.github.io/little-orbit-app/it/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page of this site, nothing is loaded from it -->
+<link rel="alternate" hreflang="ja" href="https://sirloin0.github.io/little-orbit-app/ja/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page of this site, nothing is loaded from it -->
+<link rel="alternate" hreflang="ko" href="https://sirloin0.github.io/little-orbit-app/ko/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page of this site, nothing is loaded from it -->
+<link rel="alternate" hreflang="zh-Hans" href="https://sirloin0.github.io/little-orbit-app/zh-hans/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page of this site, nothing is loaded from it -->
+<link rel="alternate" hreflang="x-default" href="https://sirloin0.github.io/little-orbit-app/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page of this site, nothing is loaded from it -->
+<style>
+.langs { position: relative; font: 600 .95rem/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.langs summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; color: #5A5C70; padding: .3rem .7rem; border: 2px solid #F1E6D0; border-radius: 999px; white-space: nowrap; }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary:hover, .langs[open] summary { color: #2B2D42; border-color: #E3D3B2; }
+.langs svg { width: 1.05em; height: 1.05em; flex: none; }
+.langs ul { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 20; list-style: none; margin: 0; padding: .35rem; min-width: 12rem; background: #FFFDF8; border: 2px solid #F1E6D0; border-radius: 1rem; box-shadow: 0 .6rem 1.5rem rgba(43,45,66,.14); }
+.langs li { margin: 0; padding: 0; border: 0; }
+.langs a { display: block; padding: .45rem .8rem; border-radius: .6rem; text-decoration: none; color: #2B2D42; font-weight: 500; }
+.langs a:hover, .langs a:focus-visible { background: #FFF1CC; }
+.langs a[aria-current] { font-weight: 700; }
+.langs .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.langs-row { display: flex; justify-content: flex-end; margin: -1.25rem 0 1rem; }
+.langs .lshort { display: none; }
+.bar .brand { white-space: nowrap; }
+@media (max-width: 30rem) { .bar .langs .lname { display: none; } .bar .langs .lshort { display: inline; } main h1 { font-size: 1.6rem; } }
+.worry-list q { quotes: "\00AB" "\00BB" "\201C" "\201D"; }
+h1, h2, h3, h4, summary { overflow-wrap: break-word; hyphens: auto; }
+</style>
+<!-- /i18n:head -->
+</head>
+<body>
+<main>
+<!-- i18n:switch --><div class="langs-row"><details class="langs"><summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span class="vh">Lingua: </span><span class="lname">Italiano</span><span class="lshort">IT</span></summary><ul><li><a href="../privacy.html" hreflang="en" lang="en">English</a></li><li><a href="../es/privacy.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/privacy.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../fr/privacy.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../de/privacy.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../it/privacy.html" hreflang="it" lang="it" aria-current="true">Italiano</a></li><li><a href="../ja/privacy.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/privacy.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../zh-hans/privacy.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li></ul></details></div><!-- /i18n:switch -->
+<h1>Little Orbit: informativa sulla privacy</h1>
+<p class="date">In vigore dal 20 dicembre 2026. Si applica all'app «Little Orbit» per Android (pacchetto com.familyhome.littleorbit) e per iPhone e iPad (bundle ID com.familyhome.littleorbit).</p>
+
+<p class="short"><strong>In breve:</strong> Little Orbit non raccoglie nulla. Non usa mai internet (su Android non chiede nemmeno l'autorizzazione per internet), quindi non può inviare niente da nessuna parte. Non ci sono pubblicità, né acquisti nell'app, né account, né statistiche, né codice di altre aziende. Tutto ciò che fa il tuo bambino resta sul tuo dispositivo.</p>
+
+<h2>A chi è destinata questa app</h2>
+<p>Little Orbit è pensata per bambini piccoli, tra uno e cinque anni circa, da usare sotto la supervisione di un adulto. È realizzata per rispettare le Norme per le famiglie di Google Play, le regole dell'Amazon Appstore per le app destinate ai bambini, le regole dell'App Store per la categoria Bambini e la legge statunitense sulla tutela della privacy online dei minori (Children's Online Privacy Protection Act, COPPA): non vengono raccolte informazioni personali dai bambini, né da nessun altro.</p>
+
+<h2>Cosa conserva l'app, e dove</h2>
+<p>Questi dati restano sul dispositivo, nello spazio di archiviazione dell'app. Lo sviluppatore non li riceve mai, né li riceve nessun altro.</p>
+<ul>
+  <li><strong>Foto e disegni</strong> che il tuo bambino crea nelle attività Fotocamera e Dipingi. Vengono conservati perché «Le mie immagini» possa mostrarli. Un adulto può copiarli nella galleria del dispositivo (in Foto su iPhone o iPad) o eliminarli nella schermata per gli adulti.</li>
+  <li><strong>Impostazioni</strong> scelte da un adulto: un nome facoltativo mostrato sotto l'amichetto nel cerchio della schermata Home, quali attività sono proposte, il limite del volume, il limite del tempo di gioco e l'aspetto del bambino in «Il mio corpo».</li>
+</ul>
+<p>Disinstallando l'app si elimina tutto, tranne le immagini che un adulto ha copiato nella galleria.</p>
+
+<h2>Cosa può usare l'app sul dispositivo</h2>
+<ul>
+  <li><strong>Fotocamera.</strong> Solo per l'attività Fotocamera: un'immagine dal vivo con effetti, e foto quando si preme il pulsante rosso. Android o iOS chiede questa autorizzazione a un adulto; senza, tutte le altre attività funzionano. Niente viene registrato in background e non viene registrato alcun suono.</li>
+  <li><strong>Aggiunta a Foto</strong> (iPhone e iPad). Solo quando un adulto preme «Copiale in Foto» nella schermata per gli adulti. Little Orbit può aggiungere immagini a Foto; non può vedere ciò che contiene già.</li>
+  <li><strong>Mostra sopra altre app</strong> (Android). Facoltativo. Se un adulto lo consente, un pulsante Home compare sopra l'app dei video perché il bambino possa tornare a Little Orbit. Non mostra nient'altro e non legge nulla dall'altra app.</li>
+  <li><strong>Niente internet, niente posizione, niente microfono, niente contatti, niente ID pubblicità.</strong> L'app non chiede nessuna di queste autorizzazioni.</li>
+</ul>
+
+<h2>Altre app</h2>
+<p>L'immagine «Video» apre YouTube Kids, un'app separata creata da Google, se un adulto l'ha installata. Little Orbit non condivide nulla con questa app. Ciò che raccoglie YouTube Kids è descritto nell'informativa sulla privacy di Google per quell'app. Un adulto può togliere l'immagine Video dal cerchio nella schermata per gli adulti. Su iPhone o iPad l'immagine Video apre YouTube Kids solo dopo che un adulto ha risposto alla stessa domanda con i numeri che protegge la schermata per gli adulti. Little Orbit non è creata da Google o YouTube, né è collegata a loro o approvata da loro.</p>
+
+<h2>Modifiche</h2>
+<p>Se una versione futura cambierà qualcosa di quanto descritto qui, questa pagina lo indicherà prima del rilascio di quella versione, e la data in alto cambierà.</p>
+
+<h2>Contatti</h2>
+<p>Domande su questa informativa: <a href="mailto:offlineready0@gmail.com">offlineready0@gmail.com</a>.</p>
+</main>
+</body>
+</html>
